@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reyra — Tech Portfolio</title>
+  <meta name="description" content="Portofolio teknologi dinamis Reyra: sertifikat, project, dokumentasi kegiatan, dan tech stack berbasis Supabase." />
+  <script>
+    (function () {
+      var t = localStorage.getItem('reyra_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body class="is-booting">
+  <!-- Minimal Tech Preloader -->
+  <div id="boot-screen" class="boot-screen" role="dialog" aria-label="Loading Portfolio">
+    <div class="boot-container">
+      <div class="boot-brand">
+        <span class="boot-title" id="boot-title">Reyra</span><span class="brand-accent">.dev</span>
+      </div>
+
+      <div class="boot-ring-wrap" aria-hidden="true">
+        <svg class="boot-ring-svg" viewBox="0 0 100 100">
+          <circle class="boot-ring-bg" cx="50" cy="50" r="42" />
+          <circle class="boot-ring-progress" id="boot-ring-progress" cx="50" cy="50" r="42" />
+        </svg>
+        <span class="boot-percent mono-text" id="boot-percent">0%</span>
+      </div>
+
+      <!-- Progress Bar & Status -->
+      <div class="boot-progress-wrap" id="boot-progress-wrap">
+        <div class="boot-progress-track">
+          <div class="boot-progress-fill" id="boot-progress-fill"></div>
+        </div>
+        <p class="boot-step-label mono-text" id="boot-step-label">Menyiapkan portofolio...</p>
+      </div>
+
+      <!-- Start CTA (Appears when 100% Ready) -->
+      <div class="boot-action-wrap hidden" id="boot-action-wrap">
+        <button type="button" id="boot-start-btn" class="boot-start-btn">
+          <span>Start</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <p class="boot-hint">Klik Start atau tekan Enter</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Dot Texture -->
+  <div class="dot-grid-bg" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress-bar" id="scroll-progress"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-name" id="nav-brand-name">Reyra</span><span class="brand-accent">.dev</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navigasi Utama">
+        <a href="#hero" class="nav-link active">Overview</a>
+        <a href="#showcase" class="nav-link">Sertifikat</a>
+        <a href="#activities" class="nav-link">Project &amp; Kegiatan</a>
+        <a href="#skills" class="nav-link">Tech Stack</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="theme-toggle-btn" type="button" aria-label="Ganti tema Dark/Light" title="Ganti tema Dark / Light">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="theme-toggle-label" id="theme-toggle-label">Light</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="hero-pill mono-text">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>Tech Portfolio</span>
+          </span>
+
+          <h1 class="hero-title">
+            <span class="hero-greeting">Halo, saya</span>
+            <span class="hero-name animated-gradient-text" id="hero-name" data-scramble="Reyra">Reyra</span>
+          </h1>
+
+          <div class="hero-role-row">
+            <span class="hero-role" id="hero-role">Full stack Developer</span>
+            <span class="role-cursor" aria-hidden="true"></span>
+          </div>
+
+          <div class="hero-tagline hero-bio-block" id="hero-tagline">
+            <p>A technology enthusiast who is passionate about exploring the digital world, learning new technologies, and turning ideas into innovative solutions. I have a strong interest in Information Technology, networking, and software development.</p>
+            <p>I believe that technology is more than just innovation; it's about creating possibilities, solving problems, and making a meaningful impact.</p>
+          </div>
+
+          <div class="about-meta-pills hero-focus-pills">
+            <span class="tag-item" id="hero-location-badge">Indonesia</span>
+            <span class="tag-item">Information Technology</span>
+            <span class="tag-item">Networking</span>
+            <span class="tag-item">Software Development</span>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#showcase" class="btn btn-primary magnetic-btn">
+              <span>Lihat Sertifikat</span>
+              <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#activities" class="btn btn-ghost magnetic-btn">
+              <span>Project &amp; Kegiatan</span>
+            </a>
+          </div>
+
+          <div class="hero-summary">
+            <span><strong id="stat-certs">0</strong> Sertifikat</span>
+            <span class="sum-dot">·</span>
+            <span><strong id="stat-activities">0</strong> Project &amp; Kegiatan</span>
+          </div>
+        </div>
+
+        <!-- Profile Card (Single Hero Photo) -->
+        <div class="hero-visual reveal">
+          <div class="profile-card" data-tilt>
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="profile-avatar-wrap">
+              <img id="hero-avatar" src="/assets/media/profile/brahma-profile.jpg" alt="Reyra" class="profile-avatar" />
+            </div>
+            <div class="profile-meta">
+              <span class="mono-text text-muted" id="hero-location">Indonesia</span>
+            </div>
+            <div class="profile-socials" id="hero-socials"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES SECTION -->
+    <section id="showcase" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Sertifikat</h2>
+
+          <div class="toolbar-inline">
+            <div class="filter-pills" id="showcase-filters" role="tablist" aria-label="Filter Sertifikat"></div>
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="showcase-search" placeholder="Cari sertifikat..." aria-label="Cari sertifikat" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-shell reveal" id="showcase-carousel-shell">
+        <button class="carousel-arrow prev" id="showcase-prev" type="button" aria-label="Geser ke kiri">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="carousel-viewport" id="showcase-viewport">
+          <div class="carousel-track" id="showcase-grid">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+        <button class="carousel-arrow next" id="showcase-next" type="button" aria-label="Geser ke kanan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- PROJECT & KEGIATAN SECTION -->
+    <section id="activities" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Project &amp; Kegiatan</h2>
+
+          <div class="toolbar-inline">
+            <div class="filter-pills" id="activity-filters" role="tablist" aria-label="Filter Project dan Kegiatan"></div>
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="activity-search" placeholder="Cari project atau kegiatan..." aria-label="Cari project atau kegiatan" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-shell reveal" id="activities-carousel-shell">
+        <button class="carousel-arrow prev" id="activities-prev" type="button" aria-label="Geser kegiatan ke kiri">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="carousel-viewport" id="activities-viewport">
+          <div class="carousel-track activities-track" id="activities-grid">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+        <button class="carousel-arrow next" id="activities-next" type="button" aria-label="Geser kegiatan ke kanan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- TECH STACK (ICON ONLY) -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Tech Stack</h2>
+        </div>
+
+        <div class="tech-icons-grid" id="skills-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-name">Reyra<span class="brand-accent" id="secret-sys-node">.dev</span></span>
+      </div>
+      <div class="footer-right">
+        <a href="#hero" class="btn btn-outline btn-sm" aria-label="Kembali ke atas">↑ Top</a>
+      </div>
+    </div>
+    <!-- Invisible stealth trigger (bottom-right corner) -->
+    <button type="button" id="stealth-admin-trigger" class="stealth-trigger" tabindex="-1" aria-hidden="true"></button>
+  </footer>
+
+  <!-- UNIFIED DETAIL MODAL (SERTIFIKAT & PROJECT) -->
+  <div class="modal-backdrop" id="cert-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel modal-lg">
+      <button class="modal-close" data-close-modal="cert-modal" aria-label="Tutup">&times;</button>
+      <div class="modal-cert-layout">
+        <div class="modal-cert-image-wrap">
+          <img id="cert-modal-img" src="" alt="Preview" />
+        </div>
+        <div class="modal-cert-info">
+          <span class="badge badge-cyan" id="cert-modal-category">Category</span>
+          <h3 id="cert-modal-title">Judul</h3>
+          <p class="modal-issuer" id="cert-modal-issuer">Penerbit</p>
+          <div class="modal-meta-list" id="cert-modal-meta-row">
+            <div><span class="meta-key" id="cert-modal-meta-label">Tanggal Terbit:</span> <span id="cert-modal-date">-</span></div>
+          </div>
+          <p class="modal-desc" id="cert-modal-desc"></p>
+          <div class="tag-list" id="cert-modal-tags"></div>
+          <div class="modal-actions" id="cert-modal-links"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="lightbox-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel modal-xl lightbox-panel">
+      <button class="modal-close" data-close-modal="lightbox-modal" aria-label="Tutup">&times;</button>
+      <button class="lightbox-nav prev" id="lightbox-prev" aria-label="Foto sebelumnya">&#8249;</button>
+      <button class="lightbox-nav next" id="lightbox-next" aria-label="Foto berikutnya">&#8250;</button>
+      <div class="lightbox-body">
+        <div class="lightbox-image-wrap">
+          <img id="lightbox-img" src="" alt="Dokumentasi Kegiatan" />
+        </div>
+        <div class="lightbox-caption">
+          <div class="lightbox-meta-top">
+            <span class="badge badge-teal" id="lightbox-category">Event</span>
+            <span class="mono-text text-muted" id="lightbox-date">-</span>
+            <span class="mono-text text-muted" id="lightbox-location">-</span>
+          </div>
+          <h3 id="lightbox-title">Judul Kegiatan</h3>
+          <p id="lightbox-desc"></p>
+          <div class="tag-list" id="lightbox-tags"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN CONSOLE MODAL (Supabase Auth + Dynamic CRUD) -->
+  <div class="modal-backdrop" id="admin-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel modal-xl admin-panel">
+      <div class="admin-header">
+        <div>
+          <span class="mono-text text-cyan">ADMIN CONSOLE // SUPABASE CMS</span>
+          <h3>Kelola Portofolio Dinamis</h3>
+        </div>
+        <div class="admin-header-actions">
+          <button class="btn btn-ghost btn-sm hidden" id="admin-config-btn" type="button">Koneksi DB</button>
+          <button class="btn btn-ghost btn-sm hidden" id="admin-logout-btn" type="button">Kunci Console</button>
+          <button class="modal-close static" data-close-modal="admin-modal" aria-label="Tutup">&times;</button>
+        </div>
+      </div>
+
+      <!-- Passcode Gate View (Hidden Console Auth) -->
+      <div id="admin-gate-view" class="admin-section">
+        <form id="admin-gate-form" class="login-box">
+          <h4>Verifikasi Akses Console</h4>
+          <p class="text-muted">Masukkan secret access password untuk membuka panel manajemen portofolio.</p>
+          <div class="form-group">
+            <label for="gate-passcode">Secret Password</label>
+            <input type="password" id="gate-passcode" placeholder="Masukkan password akses..." autocomplete="off" required />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Buka Akses</button>
+          </div>
+          <p id="gate-error" class="form-error"></p>
+        </form>
+      </div>
+
+      <!-- Setup Notice / Runtime Config -->
+      <div id="admin-setup-view" class="admin-section hidden">
+        <div class="alert-box">
+          <h4>Konfigurasi Supabase Diperlukan</h4>
+          <p>Isi file <code>.env</code> dengan <code>VITE_SUPABASE_URL</code> dan <code>VITE_SUPABASE_ANON_KEY</code>, atau hubungkan sementara lewat form di bawah untuk pengujian langsung di browser.</p>
+        </div>
+        <form id="supabase-runtime-form" class="form-grid">
+          <div class="form-group">
+            <label for="rt-supa-url">Supabase Project URL</label>
+            <input type="url" id="rt-supa-url" placeholder="https://xyzcompany.supabase.co" required />
+          </div>
+          <div class="form-group">
+            <label for="rt-supa-key">Supabase Anon Key</label>
+            <input type="password" id="rt-supa-key" placeholder="eyJhbGciOi..." required />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan &amp; Hubungkan Supabase</button>
+            <button type="button" class="btn btn-ghost" id="rt-supa-clear">Reset Demo Mode</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Authenticated Dashboard View -->
+      <div id="admin-dashboard-view" class="admin-section hidden">
+        <div class="admin-tabs" role="tablist">
+          <button class="admin-tab active" data-tab="tab-certs" type="button">Sertifikat</button>
+          <button class="admin-tab" data-tab="tab-activities" type="button">Foto Kegiatan</button>
+          <button class="admin-tab" data-tab="tab-projects" type="button">Proyek</button>
+          <button class="admin-tab" data-tab="tab-profile" type="button">Profil &amp; Skills</button>
+        </div>
+
+        <!-- TAB: CERTIFICATES -->
+        <div class="admin-tab-pane active" id="tab-certs">
+          <div class="admin-split">
+            <form id="cert-form" class="admin-form">
+              <h4 id="cert-form-heading">Tambah Sertifikat Baru</h4>
+              <input type="hidden" id="cert-id" />
+              <input type="hidden" id="cert-existing-image" />
+              <div class="form-group">
+                <label for="cert-title">Judul Sertifikat *</label>
+                <input type="text" id="cert-title" required placeholder="AWS Certified Solutions Architect" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cert-issuer">Penerbit *</label>
+                  <input type="text" id="cert-issuer" required placeholder="Amazon Web Services" />
+                </div>
+                <div class="form-group">
+                  <label for="cert-category">Kategori</label>
+                  <input type="text" id="cert-category" value="Cloud & DevOps" placeholder="Cloud & DevOps" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cert-date">Tanggal Terbit</label>
+                <input type="date" id="cert-date" />
+              </div>
+              <div class="form-group">
+                <label for="cert-image-file">Upload Gambar Sertifikat (Supabase Storage)</label>
+                <input type="file" id="cert-image-file" accept="image/*" />
+              </div>
+              <div class="form-group">
+                <label for="cert-desc">Deskripsi</label>
+                <textarea id="cert-desc" rows="2" placeholder="Ringkasan kompetensi yang diujikan..."></textarea>
+              </div>
+              <label class="checkbox-label">
+                <input type="checkbox" id="cert-featured" />
+                <span>Tandai sebagai Featured</span>
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-sm">Simpan Sertifikat</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="cert-form-reset">Reset</button>
+              </div>
+            </form>
+
+            <div class="admin-list-panel">
+              <h4>Daftar Sertifikat</h4>
+              <div class="admin-items-list" id="admin-certs-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: ACTIVITIES -->
+        <div class="admin-tab-pane" id="tab-activities">
+          <div class="admin-split">
+            <form id="activity-form" class="admin-form">
+              <h4 id="activity-form-heading">Tambah Foto Kegiatan</h4>
+              <input type="hidden" id="act-id" />
+              <input type="hidden" id="act-existing-image" />
+              <div class="form-group">
+                <label for="act-title">Judul Kegiatan *</label>
+                <input type="text" id="act-title" required placeholder="National Cyber Hackathon 2026" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="act-category">Kategori</label>
+                  <input type="text" id="act-category" value="Hackathon" placeholder="Hackathon / Workshop" />
+                </div>
+                <div class="form-group">
+                  <label for="act-date">Tanggal Kegiatan</label>
+                  <input type="date" id="act-date" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="act-location">Lokasi</label>
+                <input type="text" id="act-location" placeholder="Jakarta Convention Center" />
+              </div>
+              <div class="form-group">
+                <label for="act-image-file">Upload Foto Kegiatan (Supabase Storage)</label>
+                <input type="file" id="act-image-file" accept="image/*" />
+              </div>
+              <div class="form-group">
+                <label for="act-tags">Tags (pisahkan koma)</label>
+                <input type="text" id="act-tags" placeholder="Hackathon, Cloud, Team" />
+              </div>
+              <div class="form-group">
+                <label for="act-desc">Cerita / Deskripsi Kegiatan</label>
+                <textarea id="act-desc" rows="2" placeholder="Pengalaman atau pencapaian dalam kegiatan..."></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-sm">Simpan Kegiatan</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="act-form-reset">Reset</button>
+              </div>
+            </form>
+
+            <div class="admin-list-panel">
+              <h4>Daftar Dokumentasi Kegiatan</h4>
+              <div class="admin-items-list" id="admin-activities-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: PROJECTS -->
+        <div class="admin-tab-pane" id="tab-projects">
+          <div class="admin-split">
+            <form id="project-form" class="admin-form">
+              <h4 id="project-form-heading">Tambah Proyek Tech</h4>
+              <input type="hidden" id="proj-id" />
+              <div class="form-group">
+                <label for="proj-title">Nama Proyek *</label>
+                <input type="text" id="proj-title" required placeholder="Aegis Telemetry Engine" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="proj-status">Status</label>
+                  <input type="text" id="proj-status" value="Production" placeholder="Production / Beta" />
+                </div>
+                <div class="form-group">
+                  <label for="proj-stack">Tech Stack (pisahkan koma)</label>
+                  <input type="text" id="proj-stack" placeholder="TypeScript, Supabase, Docker" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="proj-repo">Repo URL</label>
+                  <input type="url" id="proj-repo" placeholder="https://github.com/..." />
+                </div>
+                <div class="form-group">
+                  <label for="proj-live">Live URL</label>
+                  <input type="url" id="proj-live" placeholder="https://..." />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="proj-desc">Deskripsi Proyek</label>
+                <textarea id="proj-desc" rows="3" placeholder="Arsitektur & fitur utama proyek..."></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-sm">Simpan Proyek</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="proj-form-reset">Reset</button>
+              </div>
+            </form>
+
+            <div class="admin-list-panel">
+              <h4>Daftar Proyek</h4>
+              <div class="admin-items-list" id="admin-projects-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: PROFILE -->
+        <div class="admin-tab-pane" id="tab-profile">
+          <form id="profile-form" class="admin-form">
+            <h4>Edit Profil &amp; Tech Stack</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prof-name">Nama Tampilan</label>
+                <input type="text" id="prof-name" required />
+              </div>
+              <div class="form-group">
+                <label for="prof-role">Role / Jabatan</label>
+                <input type="text" id="prof-role" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="prof-tagline">Tagline Hero</label>
+              <input type="text" id="prof-tagline" />
+            </div>
+            <div class="form-group">
+              <label for="prof-bio">Bio Singkat</label>
+              <textarea id="prof-bio" rows="2"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prof-location">Lokasi</label>
+                <input type="text" id="prof-location" />
+              </div>
+              <div class="form-group">
+                <label for="prof-email">Email</label>
+                <input type="email" id="prof-email" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prof-github">GitHub URL</label>
+                <input type="url" id="prof-github" />
+              </div>
+              <div class="form-group">
+                <label for="prof-linkedin">LinkedIn URL</label>
+                <input type="url" id="prof-linkedin" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="prof-avatar-file">Upload Foto Profil Baru</label>
+              <input type="file" id="prof-avatar-file" accept="image/*" />
+            </div>
+            <div class="form-group">
+              <label for="prof-skills">Tech Stack (pisahkan koma)</label>
+              <input type="text" id="prof-skills" placeholder="Git, Figma, HTML, CSS, PHP, JavaScript, Supabase, MySQL" />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-sm">Update Profil</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>
+
